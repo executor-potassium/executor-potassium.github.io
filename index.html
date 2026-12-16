@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Potassium Executor | Windows Roblox Script Executor with Luau Editor and Decompiler</title>
+
+<meta name="description" content="Potassium Executor is a Windows Roblox scripting tool featuring a Luau editor, built-in decompiler, multi-instance support, customizable themes, and regular updates.">
+
+<meta name="keywords" content="Potassium Executor, Potassium Roblox Executor, Roblox Luau Editor, Roblox Decompiler, Windows Executor, Potassium Download">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="Potassium Executor">
+<meta name="theme-color" content="#050816">
+<meta name="google-site-verification" content="vvsUB1d8eTWeiZpattI-kX8cWSgs_U5B8dqjaX50AxM" />
+
+<link rel="canonical" href="https://executor-potassium.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Potassium Executor Download for Windows">
+<meta property="og:description" content="Explore Potassium Executor for Windows, including its editor, decompiler, multi-instance workflow, themes, and compatibility considerations.">
+<meta property="og:url" content="https://executor-potassium.github.io/">
+<meta property="og:image" content="https://executor-potassium.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Potassium Executor Download">
+<meta name="twitter:description" content="Explore Potassium Executor for Windows, including its editor, decompiler, multi-instance workflow, themes, and compatibility considerations.">
+<meta name="twitter:image" content="https://executor-potassium.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Potassium Executor",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Windows 10, Windows 11",
+  "description":"Potassium Executor is a Windows Roblox scripting tool featuring a Luau editor, built-in decompiler, multi-instance support, customizable themes, and regular updates.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://executor-potassium.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#050816;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#a78bfa35,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#7c3aed35,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(5,8,22,.8);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#c4b5fd,#22d3ee);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#dbeafe;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#a78bfa,#7c3aed);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(167,139,250,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#c4b5fd,#22d3ee);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#a78bfa,#7c3aed);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(167,139,250,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#a78bfa;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#7c3aed;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+}
+
+.feature p{
+  color:#cbd5e1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:#ffffff12;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(255,255,255,.08);
+  text-align:center;
+  color:#94a3b8;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#a78bfa,#7c3aed);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(167,139,250,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+Potassium Executor
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://drive.proton.me/urls/18MG1MXC2C#mqRTAPWh4HSY">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Download <span class="gradient">Potassium Executor</span><br>
+For Windows
+</h1>
+
+<p>Potassium is a Windows Roblox scripting tool whose official product information highlights a Luau editor, a built-in decompiler, multi-instance support, and a customizable interface. Its release notes describe ongoing development and compatibility updates. Check the official source for current licensing and requirements.</p>
+
+<div class="hero-buttons">
+
+<a href="https://drive.proton.me/urls/18MG1MXC2C#mqRTAPWh4HSY" class="btn primary">
+Download Potassium Executor
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>Luau Editor</h3>
+<p>Code editing with autocomplete</p>
+</div>
+
+<div class="stat-card">
+<h3>Decompiler</h3>
+<p>Built-in readable-code decompiler</p>
+</div>
+
+<div class="stat-card">
+<h3>Multi-Instance</h3>
+<p>Manage multiple clients</p>
+</div>
+
+<div class="stat-card">
+<h3>Windows</h3>
+<p>Windows desktop application</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">Potassium Executor Features</h2>
+
+<p class="section-sub">Potassium combines script-editing and inspection tools in a desktop interface. The following overview reflects features described by its official product pages and should be checked against current documentation.</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Smart Luau Editor</h3>
+
+<p>The official product page describes editor assistance such as autocomplete, diagnostics, bracket coloring, code folding, and navigation features.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Built-In Decompiler</h3>
+
+<p>Potassium describes a decompiler intended to turn compiled scripts into more readable Luau for inspection and learning.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Multi-Instance Support</h3>
+
+<p>The product information describes running multiple Roblox clients and selecting which client is associated with a script.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Customizable Themes</h3>
+
+<p>Potassium lists a range of interface themes and customization options for users who prefer a personalized editor.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Regular Updates</h3>
+
+<p>The published changelog records ongoing releases and fixes. Compatibility can still vary after Roblox client changes.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Script Workflow Tools</h3>
+
+<p>Its editor and inspection features are designed to keep common scripting tasks together in one Windows application.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">What Is Potassium Executor?</h2>
+
+<p class="section-sub">Potassium is a Windows-based Roblox scripting application. Its official product information emphasizes a Luau editor, a built-in decompiler, multi-instance support, themes, and recurring updates. Licensing and current availability should be confirmed on the official Potassium website.</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Luau Development</h3>
+
+<p>The editor includes coding conveniences such as autocomplete and diagnostics, according to the official product description.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Windows Desktop</h3>
+
+<p>Potassium is presented as a Windows desktop application. Consult the official requirements before installing it.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Script Inspection</h3>
+
+<p>The built-in decompiler is described as a way to inspect compiled scripts in a more readable Luau form.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">How To Install Potassium Executor</h2>
+
+<p class="section-sub">Use the current Potassium documentation and official distribution channel for setup details. The steps below are general checks, not a substitute for the latest product instructions.</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Review The Official Site</h3>
+
+<p>Check Potassium’s official website for current licensing, system requirements, and release information.</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Verify The Package</h3>
+
+<p>Download only from the official distribution channel and verify the file before opening it.</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Check Windows Requirements</h3>
+
+<p>Confirm that your PC and Roblox client meet the requirements listed for the current release.</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Consult Documentation</h3>
+
+<p>Follow the current product documentation for account setup and application configuration.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">Why Users Choose Potassium Executor</h2>
+
+<p class="section-sub">Potassium’s distinguishing published features are its editor, decompiler, multi-instance workflow, and interface customization. Confirm the current release and licensing details directly with the developer.</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Editor Features</h3>
+
+<p>Autocomplete and code diagnostics can make editing Luau more convenient.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Decompiler Included</h3>
+
+<p>The product describes a built-in tool for turning compiled scripts into readable source for inspection.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Multiple Clients</h3>
+
+<p>Multi-instance support is listed as a feature for managing more than one client.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">Common Potassium Executor Considerations</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Licensing & Access</h3>
+
+<p>Potassium is distributed under its current licensing model. Check the official site for up-to-date purchase and access terms.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Antivirus Warnings</h3>
+
+<p>Tools that interact with game processes may trigger security software. Treat warnings seriously and verify files before proceeding.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Compatibility Changes</h3>
+
+<p>Roblox updates can affect third-party applications. Consult the official changelog for release-specific information.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">Is Potassium Executor Safe?</h2>
+
+<p class="section-sub">Potassium is a third-party application, not an official Roblox product. Verify its distribution source, review scripts before use, and understand that using executors may carry account and platform-policy risks.</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Official Downloads</h3>
+
+<p>Use the official Potassium website and its documented distribution channels. Avoid modified packages and unofficial mirrors.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Platform Policy</h3>
+
+<p>Third-party executors may violate Roblox Terms of Use and may lead to account moderation.</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Script Trust</h3>
+
+<p>A decompiler or editor does not guarantee that scripts are safe. Review the origin and contents of code before use.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">Frequently Asked Questions</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">Is Potassium Executor free?
+<span>+</span></div>
+
+<div class="faq-answer">Potassium has a licensing model described on its official website. Check the current product page for the latest price and access options.</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">Does Potassium include a decompiler?
+<span>+</span></div>
+
+<div class="faq-answer">Yes. Its official product information lists a built-in decompiler for inspecting compiled scripts.</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">Does Potassium support multiple clients?
+<span>+</span></div>
+
+<div class="faq-answer">Multi-instance support is listed as a product feature. Consult current documentation for its limits and requirements.</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">Where can I find Potassium updates?
+<span>+</span></div>
+
+<div class="faq-answer">Use the official website and published changelog for release notes and compatibility information.</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">Disclaimer</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>Potassium is an independent third-party Roblox scripting utility. This website is not affiliated with, endorsed by, or associated with Roblox Corporation or the developers of Potassium.</p>
+
+<br>
+
+<p>Roblox is a registered trademark of Roblox Corporation. Users are solely responsible for how they use Potassium and any scripts used with the software. Third-party tools may violate Roblox's Terms of Use.</p>
+
+<br>
+
+<p>Downloading files from unofficial or modified sources may expose users to security risks. Always verify downloads through official channels.</p>
+
+<br>
+
+<p>The information provided on this website is for informational purposes only. Compatibility, functionality, licensing, and availability may change without notice.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>© 2026 Potassium Executor. All Rights Reserved.</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://drive.proton.me/urls/18MG1MXC2C#mqRTAPWh4HSY">
+Download Potassium
+</a>
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
